@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScorpionCodeBr — Ecossistema Open-Source &amp; Pesquisa Formal</title>
+  <meta name="description" content="Portal unificado do ecossistema ScorpionCodeBr: protocolos verificados em Lean 4, aplicativos desktop offline com SLSA/Sigstore, firmwares ESP32-S3 LoRa e ensaios econômicos." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #182134;
+      --border: #233049;
+      --text: #e6edf7;
+      --muted: #93a4bf;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --surface-hover: #f1f5fb;
+        --border: #d9e2ef;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-soft: rgba(37, 99, 235, 0.10);
+        --ok: #15803d;
+        --ok-soft: rgba(21, 128, 61, 0.10);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+    .brand p { margin: 8px 0 0; color: var(--muted); max-width: 720px; font-size: 0.98rem; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin: 22px 0;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .kpi .val { font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin: 20px 0 18px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search {
+      flex: 1 1 240px; max-width: 340px; padding: 9px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.9rem; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; display: flex;
+      flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card h2 { margin: 0; font-size: 1.05rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 0.75rem; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--text); background: var(--bg);
+    }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .links a {
+      font-size: 0.8rem; font-weight: 600; text-decoration: none;
+      color: var(--accent); padding: 4px 8px; border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .links a.live { color: var(--ok); background: var(--ok-soft); }
+    .links a:hover { filter: brightness(1.1); }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>ScorpionCodeBr</h1>
+        <p id="subtitle">Ecossistema open-source de protocolos verificados em Lean 4, aplicativos desktop offline com assinatura SLSA/Sigstore, redes mesh ESP32-S3 LoRa e pesquisa econômica.</p>
+      </div>
+      <div class="top-actions">
+        <button id="lang-pt" class="btn active" type="button">PT-BR</button>
+        <button id="lang-en" class="btn" type="button">EN</button>
+        <a class="btn" href="https://github.com/ScorpionCodeBr/ai-auto-improve-hub" target="_blank" rel="noopener noreferrer">AI Auto-Improve Hub</a>
+        <a class="btn primary" href="https://github.com/ScorpionCodeBr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs"></div>
+      <input id="search" class="search" type="search" placeholder="Buscar projeto, stack, Lean 4, .exe, LoRa..." aria-label="Buscar projetos" />
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <span id="footer-note">Todos os repositórios elegíveis contam com CI contínuo, Dependabot semanal e loop autônomo diário com Auditor Determinístico de Diff.</span>
+      <span><a href="https://github.com/ScorpionCodeBr/ai-auto-improve-hub">Painel de Saúde ao Vivo</a> · <a href="https://github.com/ScorpionCodeBr">github.com/ScorpionCodeBr</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      pt: {
+        subtitle: "Ecossistema open-source de protocolos verificados em Lean 4, aplicativos desktop offline com assinatura SLSA/Sigstore, redes mesh ESP32-S3 LoRa e pesquisa econômica.",
+        searchPlaceholder: "Buscar projeto, stack, Lean 4, .exe, LoRa...",
+        footer: "Todos os repositórios elegíveis contam com CI contínuo, Dependabot semanal e loop autônomo diário com Auditor Determinístico de Diff.",
+        kpis: [
+          ["25+", "Repositórios Ativos (100% Eng.)"],
+          ["31 / 31", "Teoremas Lean 4.15 (0 sorry)"],
+          ["60.850+", "Casos Property & Foundry Invariant"],
+          ["6 Releases", ".exe & ESP32 .bin com SLSA/Sigstore"],
+          ["13 Sites", "Simuladores, PWAs & Ensaios Ao Vivo"]
+        ],
+        tracks: [
+          ["all", "Todos"],
+          ["produtos", "Produtos Desktop"],
+          ["financas", "Protocolos & Lean 4"],
+          ["resiliencia", "Resiliência, Mesh & Perícia"],
+          ["debate", "Debate Público & Sites"],
+          ["governanca", "Infraestrutura & IA"]
+        ],
+        repo: "Código",
+        live: "Site / App Ao Vivo",
+        release: "Release SLSA"
+      },
+      en: {
+        subtitle: "Open-source ecosystem spanning Lean 4 formally verified protocols, SLSA/Sigstore-attested offline desktop apps, ESP32-S3 LoRa mesh firmware, and economic research.",
+        searchPlaceholder: "Search project, stack, Lean 4, .exe, LoRa...",
+        footer: "All eligible repositories feature continuous CI, weekly Dependabot CVE scanning, and a daily autonomous loop gated by a deterministic diff auditor.",
+        kpis: [
+          ["25+", "Active Repositories (100% Eng.)"],
+          ["31 / 31", "Lean 4.15 Theorems (0 sorry)"],
+          ["60,850+", "Property & Foundry Invariant Cases"],
+          ["6 Releases", ".exe & ESP32 .bin with SLSA/Sigstore"],
+          ["13 Live Sites", "Simulators, PWAs & Monographs"]
+        ],
+        tracks: [
+          ["all", "All"],
+          ["produtos", "Desktop Products"],
+          ["financas", "Protocols & Lean 4"],
+          ["resiliencia", "Resilience, Mesh & Forensics"],
+          ["debate", "Public Debate & Sites"],
+          ["governanca", "Infra & AI Automation"]
+        ],
+        repo: "Source",
+        live: "Live App / Site",
+        release: "SLSA Release"
+      }
+    };
+
+    const PROJECTS = [
+      {
+        name: "cypherlibrary", track: "produtos", badge: "Windows .exe + SLSA", ok: true,
+        pt: "LIV — biblioteca digital descentralizada offline-first com leitor local, anti-spam e safety.py. Instalador 64-bit verificado em Windows real.",
+        en: "LIV — offline-first decentralized digital library with local reader, anti-spam, and safety.py. 64-bit installer verified on real Windows.",
+        chips: ["Python", "NSIS 64-bit .exe", "535 testes", "EN/PT/ES"],
+        repo: "https://github.com/ScorpionCodeBr/cypherlibrary",
+        live: "https://scorpioncodebr.github.io/cypherlibrary/",
+        release: "https://github.com/ScorpionCodeBr/cypherlibrary/releases/tag/v0.42.15"
+      },
+      {
+        name: "cypheraudio", track: "produtos", badge: "Windows .exe + SLSA", ok: true,
+        pt: "VOX — plataforma distribuída de áudio offline-first com anti-spam e safety.py. Instalador 64-bit verificado em Windows real.",
+        en: "VOX — offline-first distributed audio platform with anti-spam and safety.py. 64-bit installer verified on real Windows.",
+        chips: ["Python", "NSIS .exe", "163 testes", "SLSA"],
+        repo: "https://github.com/ScorpionCodeBr/cypheraudio",
+        live: "https://scorpioncodebr.github.io/cypheraudio/",
+        release: "https://github.com/ScorpionCodeBr/cypheraudio/releases/tag/v1.6.64"
+      },
+      {
+        name: "cypherstack", track: "produtos", badge: "Windows .exe + SLSA", ok: true,
+        pt: "Núcleo unificado com PyNaCl, denylist CID portátil, piloto de cluster 3 nós e instalador 64-bit .exe + .pyz.",
+        en: "Unified stack with PyNaCl, portable CID denylists, 3-node cluster pilot, and verified 64-bit .exe + .pyz installer.",
+        chips: ["Python", "TypeScript", "859 testes", "SLSA"],
+        repo: "https://github.com/ScorpionCodeBr/cypherstack",
+        live: "https://scorpioncodebr.github.io/cypherstack/",
+        release: "https://github.com/ScorpionCodeBr/cypherstack/releases/tag/v0.2.1"
+      },
+      {
+        name: "OnionCoin", track: "financas", badge: "6 Lean 4 + 10.850 props", ok: true,
+        pt: "Criptomoeda UTXO_ONION_STREAM + Chrono-Bond BFT em Rust com libsecp256k1 (0 CVE), 6 teoremas Lean 4 e 10.850 testes de propriedade.",
+        en: "UTXO_ONION_STREAM + Chrono-Bond BFT cryptocurrency in Rust with libsecp256k1 (0 CVEs), 6 Lean 4 theorems, and 10,850 property tests.",
+        chips: ["Rust", "Lean 4.15", "libsecp256k1", "Python Oracle"],
+        repo: "https://github.com/ScorpionCodeBr/OnionCoin",
+        release: "https://github.com/ScorpionCodeBr/OnionCoin/releases/tag/v0.1.0-alpha"
+      },
+      {
+        name: "bank-proof", track: "financas", badge: "9 Lean 4 + PDF 16p", ok: true,
+        pt: "Prova pública de solvência bancária em Python/Go/C/JS com 9 teoremas Lean 4.15 (0 sorry), PDF LaTeX no CI e pacote Zenodo/IACR.",
+        en: "Public proof of bank solvency in Python/Go/C/JS with 9 Lean 4.15 theorems (0 sorry), CI LaTeX PDF, and Zenodo/IACR metadata.",
+        chips: ["Python", "Go", "C", "JS", "Lean 4.15"],
+        repo: "https://github.com/ScorpionCodeBr/bank-proof",
+        release: "https://github.com/ScorpionCodeBr/bank-proof/releases/tag/v1.0.0"
+      },
+      {
+        name: "btcdown-inverse-token", track: "financas", badge: "4 Lean 4 + Foundry Invariant", ok: true,
+        pt: "Cofre inverso 1x BTC em Solidity com 4 teoremas Lean 4, Foundry Stateful Invariants + 1.000x fuzz, Anvil E2E e Slither (0 High).",
+        en: "1x inverse BTC vault in Solidity with 4 Lean 4 theorems, Foundry Stateful Invariants + 1,000x fuzz, Anvil E2E, and Slither (0 High).",
+        chips: ["Solidity", "Foundry", "Lean 4.15", "Slither"],
+        repo: "https://github.com/ScorpionCodeBr/btcdown-inverse-token",
+        release: "https://github.com/ScorpionCodeBr/btcdown-inverse-token/releases/tag/v0.1.0-mvp"
+      },
+      {
+        name: "satoshi-forex-dex", track: "financas", badge: "4 Lean 4 + 15k props", ok: true,
+        pt: "DEX cambial em Bitcoin com 4 teoremas Lean 4.15, ponte de 15.000 casos em Rust (sfd-vault), Regtest CI e RustSec/Bandit 0 avisos.",
+        en: "Bitcoin FX DEX with 4 Lean 4.15 theorems, 15,000-case Rust property bridge (sfd-vault), Regtest CI, and 0 RustSec/Bandit advisories.",
+        chips: ["Rust", "Python", "Lean 4.15", "Regtest"],
+        repo: "https://github.com/ScorpionCodeBr/satoshi-forex-dex",
+        release: "https://github.com/ScorpionCodeBr/satoshi-forex-dex/releases/tag/v1.0.0-design"
+      },
+      {
+        name: "satoshi-dollar", track: "financas", badge: "4 Lean 4 + 20k props", ok: true,
+        pt: "Dólar sintético em Taproot/MuSig2/DLC com 4 teoremas Lean 4.15, ponte de 20.000 casos e 158 arquivos de teste.",
+        en: "Taproot/MuSig2/DLC synthetic dollar with 4 Lean 4.15 theorems, 20,000-case property bridge, and 158 test files.",
+        chips: ["Rust", "Python", "Lean 4.15", "DLC"],
+        repo: "https://github.com/ScorpionCodeBr/satoshi-dollar",
+        release: "https://github.com/ScorpionCodeBr/satoshi-dollar/releases/tag/v0.1.0-design"
+      },
+      {
+        name: "satoshi-mirror", track: "financas", badge: "4 Lean 4 + 15k props", ok: true,
+        pt: "Ativos espelhados com FROST + quantum-wrap 1:1, 4 teoremas Lean 4.15, ponte de 15.000 casos e RustSec/Bandit limpos.",
+        en: "Mirrored assets with FROST + 1:1 quantum-wrap, 4 Lean 4.15 theorems, 15,000-case property bridge, and clean RustSec/Bandit.",
+        chips: ["Rust", "Python", "Lean 4.15", "FROST"],
+        repo: "https://github.com/ScorpionCodeBr/satoshi-mirror",
+        release: "https://github.com/ScorpionCodeBr/satoshi-mirror/releases/tag/v1.0.0-design"
+      },
+      {
+        name: "BTC-2140", track: "financas", badge: "Rust + Paper Pages", ok: true,
+        pt: "Simulador econômico pós-subsídio do Bitcoin em Rust (clippy -D warnings) com paper interativo publicado no GitHub Pages.",
+        en: "Post-subsidy Bitcoin economic simulator in Rust (strict clippy) with interactive paper published on GitHub Pages.",
+        chips: ["Rust", "GitHub Pages", "Simulador"],
+        repo: "https://github.com/ScorpionCodeBr/BTC-2140",
+        live: "https://scorpioncodebr.github.io/BTC-2140/",
+        release: "https://github.com/ScorpionCodeBr/BTC-2140/releases/tag/v0.1.0"
+      },
+      {
+        name: "forensic-email", track: "resiliencia", badge: "Windows .exe + SLSA", ok: true,
+        pt: "Padrão auditável offline de preservação pericial de e-mails com instalador 64-bit .exe verificado em Windows/macOS e SLSA/Sigstore.",
+        en: "Auditable offline legal-evidence email preservation standard with Windows/macOS verified 64-bit .exe and SLSA/Sigstore.",
+        chips: ["Python", "NSIS .exe", "SLSA", "macOS"],
+        repo: "https://github.com/ScorpionCodeBr/forensic-email",
+        release: "https://github.com/ScorpionCodeBr/forensic-email/releases/tag/v1.0.0"
+      },
+      {
+        name: "resilientmesh-protocol", track: "resiliencia", badge: "ESP32-S3 .bin + SLSA", ok: true,
+        pt: "Protocolo mesh híbrido offline em 4 linguagens com firmware ESP32-S3 Heltec V3 .bin (SLSA), Wokwi e E2E 4 nós em RF virtual AU915.",
+        en: "4-language hybrid offline mesh protocol with SLSA ESP32-S3 Heltec V3 .bin firmware, Wokwi emulation, and 4-node virtual AU915 RF E2E.",
+        chips: ["Python", "Rust", "JS", "Kotlin", "ESP32-S3"],
+        repo: "https://github.com/ScorpionCodeBr/resilientmesh-protocol",
+        release: "https://github.com/ScorpionCodeBr/resilientmesh-protocol/releases/tag/v1.0.0"
+      },
+      {
+        name: "pix-mesh", track: "resiliencia", badge: "ESP32-S3 .bin + Pages", ok: true,
+        pt: "Pagamentos offline via envelope assinado + LoRa AU915 com firmware ESP32-S3 POS .bin (SLSA), RF virtual E2E e simulador web.",
+        en: "Offline signed-envelope payments over LoRa AU915 with SLSA ESP32-S3 POS .bin firmware, virtual RF E2E, and web simulator.",
+        chips: ["Python", "ESP32-S3", "Wokwi", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/pix-mesh",
+        live: "https://scorpioncodebr.github.io/pix-mesh/",
+        release: "https://github.com/ScorpionCodeBr/pix-mesh/releases/tag/v0.1.0"
+      },
+      {
+        name: "bitchem-niv", track: "resiliencia", badge: "Simulador + 144 Janelas", ok: true,
+        pt: "Índice de volatilidade reduzida com 144 janelas reais de BTC (0/144 bad debt), simulador Pages, DOI Zenodo e auto-scorer 30d.",
+        en: "Low-volatility Bitcoin index with 144 real BTC windows (0/144 bad debt), live Pages simulator, Zenodo DOI, and 30d auto-scorer.",
+        chips: ["Python", "Pages", "DOI", "30d Auto-Scorer"],
+        repo: "https://github.com/ScorpionCodeBr/bitchem-niv",
+        live: "https://scorpioncodebr.github.io/bitchem-niv/",
+        release: "https://github.com/ScorpionCodeBr/bitchem-niv/releases/tag/v1.0.0-design"
+      },
+      {
+        name: "crypto-trading-robot-simulator", track: "resiliencia", badge: "1.777 testes + Gate P2", ok: true,
+        pt: "Simulador algorítmico com 1.777 testes, guarda fail-closed Gate P2 por allowlist e guia zero-capital Binance Spot Testnet.",
+        en: "Algorithmic trading simulator with 1,777 tests, fail-closed Gate P2 allowlist guard, and zero-capital Binance Spot Testnet guide.",
+        chips: ["Python", "1.777 testes", "Gate P2"],
+        repo: "https://github.com/ScorpionCodeBr/crypto-trading-robot-simulator",
+        release: "https://github.com/ScorpionCodeBr/crypto-trading-robot-simulator/releases/tag/v1.0.0"
+      },
+      {
+        name: "satoshi-bench", track: "resiliencia", badge: "Dashboard Pages", ok: true,
+        pt: "Benchmark determinístico comparando 5 protocolos BTC com dashboard interativo publicado ao vivo no GitHub Pages.",
+        en: "Deterministic benchmark comparing 5 BTC protocols with live interactive dashboard on GitHub Pages.",
+        chips: ["Python", "GitHub Pages", "Benchmark"],
+        repo: "https://github.com/ScorpionCodeBr/satoshi-bench",
+        live: "https://scorpioncodebr.github.io/satoshi-bench/",
+        release: "https://github.com/ScorpionCodeBr/satoshi-bench/releases/tag/v0.1.0"
+      },
+      {
+        name: "cypherverify", track: "resiliencia", badge: "3-OS (.pyz)", ok: true,
+        pt: "Verificador criptográfico offline universal compilado e testado em Linux, Windows e macOS com checksums SHA-256.",
+        en: "Universal offline cryptographic verifier built and verified across Linux, Windows, and macOS with SHA-256 checksums.",
+        chips: ["Python", "Rust", "C", "3-OS"],
+        repo: "https://github.com/ScorpionCodeBr/cypherverify",
+        release: "https://github.com/ScorpionCodeBr/cypherverify/releases/tag/v0.1.0"
+      },
+      {
+        name: "cronohash", track: "resiliencia", badge: "Web Crypto Pages", ok: true,
+        pt: "Especificação bilíngue e verificador SHA-256 zero-server em Web Crypto ao vivo no GitHub Pages.",
+        en: "Bilingual spec and zero-server Web Crypto SHA-256 verifier live on GitHub Pages.",
+        chips: ["Python", "Web Crypto", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/cronohash",
+        live: "https://scorpioncodebr.github.io/cronohash/",
+        release: "https://github.com/ScorpionCodeBr/cronohash/releases/tag/v0.1.0"
+      },
+      {
+        name: "crono-campo", track: "resiliencia", badge: "PWA Offline", ok: true,
+        pt: "Caderno offline-first de evidências de campo com encadeamento SHA-256 em Web Crypto e PWA instalável.",
+        en: "Offline-first field evidence notebook with Web Crypto SHA-256 chaining and installable PWA.",
+        chips: ["Python", "PWA", "Web Crypto"],
+        repo: "https://github.com/ScorpionCodeBr/crono-campo",
+        live: "https://scorpioncodebr.github.io/crono-campo/",
+        release: "https://github.com/ScorpionCodeBr/crono-campo/releases/tag/v0.1.0"
+      },
+      {
+        name: "multilateral-clearing-economy", track: "debate", badge: "Trilíngue + Motor", ok: true,
+        pt: "Monografia trilíngue (EN/PT/ES) + motor exato de compensação multilateral de dívidas em centavos e ponte BankProof.",
+        en: "Trilingual monograph (EN/PT/ES) + exact integer-cent multilateral obligation clearing engine and BankProof bridge.",
+        chips: ["Python", "JS", "EN/PT/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/multilateral-clearing-economy",
+        live: "https://scorpioncodebr.github.io/multilateral-clearing-economy/",
+        release: "https://github.com/ScorpionCodeBr/multilateral-clearing-economy/releases/tag/v1.0.0"
+      },
+      {
+        name: "quantum-monetario", track: "debate", badge: "Ensaio Trilíngue", ok: true,
+        pt: "Ensaio editorial trilíngue sobre emissão monetária, falsificação estatal de papel-moeda e auditabilidade em blockchain.",
+        en: "Trilingual editorial essay on monetary issuance, sovereign paper counterfeiting, and blockchain auditability.",
+        chips: ["HTML/CSS/JS", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/quantum-monetario",
+        live: "https://scorpioncodebr.github.io/quantum-monetario/",
+        release: "https://github.com/ScorpionCodeBr/quantum-monetario/releases/tag/v1.0.0"
+      },
+      {
+        name: "propostas-drex-pix", track: "debate", badge: "Site Trilíngue", ok: true,
+        pt: "Propostas técnicas de debate público sobre Drex, Pix e interoperabilidade monetária digital.",
+        en: "Public-debate technical proposals on Drex, Pix, and digital monetary interoperability.",
+        chips: ["HTML", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/propostas-drex-pix",
+        live: "https://scorpioncodebr.github.io/propostas-drex-pix/",
+        release: "https://github.com/ScorpionCodeBr/propostas-drex-pix/releases/tag/v1.0.0"
+      },
+      {
+        name: "farol", track: "debate", badge: "466 testes + Pages", ok: true,
+        pt: "Proposta técnica de transparência fiscal/pública com 466 testes e explorador interativo bilíngue ao vivo.",
+        en: "Public-transparency technical proposal with 466 tests and live bilingual interactive explorer.",
+        chips: ["Python", "466 testes", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/farol",
+        live: "https://scorpioncodebr.github.io/farol/",
+        release: "https://github.com/ScorpionCodeBr/farol/releases/tag/v1.0.0"
+      },
+      {
+        name: "ai-auto-improve-hub", track: "governanca", badge: "Loop Diário + Auditor", ok: true,
+        pt: "Hub central de autoaperfeiçoamento diário para 21 repos com motor low-token (~10k), Auditor Determinístico de Diff, Lean 4 gate e digest de alertas.",
+        en: "Central daily self-improvement hub for 21 repos with low-token engine (~10k), deterministic diff auditor, Lean 4 gate, and alert digest.",
+        chips: ["GitHub Actions", "Python", "Auto-Merge", "Digest"],
+        repo: "https://github.com/ScorpionCodeBr/ai-auto-improve-hub",
+        release: "https://github.com/ScorpionCodeBr/ai-auto-improve-hub/releases/tag/v1.0.4"
+      }
+    ];
+
+    let lang = "pt";
+    let activeTrack = "all";
+    let query = "";
+
+    function render() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("search").placeholder = t.searchPlaceholder;
+      document.getElementById("footer-note").textContent = t.footer;
+      document.getElementById("lang-pt").classList.toggle("active", lang === "pt");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      document.getElementById("kpis").innerHTML = t.kpis
+        .map(([v, l]) => `<div class="kpi"><div class="val">${v}</div><div class="lbl">${l}</div></div>`)
+        .join("");
+
+      document.getElementById("tabs").innerHTML = t.tracks
+        .map(([id, label]) => {
+          const count = id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.track === id).length;
+          return `<button type="button" class="btn ${activeTrack === id ? "active" : ""}" data-track="${id}">${label} (${count})</button>`;
+        }).join("");
+
+      document.querySelectorAll("[data-track]").forEach(btn => {
+        btn.addEventListener("click", () => { activeTrack = btn.dataset.track; render(); });
+      });
+
+      const q = query.trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        if (activeTrack !== "all" && p.track !== activeTrack) return false;
+        if (!q) return true;
+        return `${p.name} ${p.badge} ${p[lang]} ${p.chips.join(" ")}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById("grid").innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-head">
+              <h2>${p.name}</h2>
+              <span class="tag ${p.ok ? "ok" : ""}">${p.badge}</span>
+            </div>
+            <p class="desc" style="margin-top:8px;">${p[lang]}</p>
+            <div class="chips" style="margin-top:12px;">
+              ${p.chips.map(c => `<span class="chip">${c}</span>`).join("")}
+            </div>
+          </div>
+          <div class="links">
+            <a href="${p.repo}" target="_blank" rel="noopener noreferrer">${t.repo} ↗</a>
+            ${p.live ? `<a class="live" href="${p.live}" target="_blank" rel="noopener noreferrer">${t.live} ↗</a>` : ""}
+            ${p.release ? `<a href="${p.release}" target="_blank" rel="noopener noreferrer">${t.release} ↗</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("lang-pt").addEventListener("click", () => { lang = "pt"; render(); });
+    document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; render(); });
+    document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
+    render();
+  </script>
+</body>
+</html>
