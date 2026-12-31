@@ -166,11 +166,11 @@
         searchPlaceholder: "Buscar projeto, stack, Lean 4, .exe, LoRa...",
         footer: "Todos os repositórios elegíveis contam com CI contínuo, Dependabot semanal e loop autônomo diário com Auditor Determinístico de Diff.",
         kpis: [
-          ["26+", "Repositórios Ativos (100% Eng.)"],
+          ["41", "Repositórios Públicos no GitHub"],
           ["31 / 31", "Teoremas Lean 4.15 (0 sorry)"],
           ["60.850+", "Casos Property & Foundry Invariant"],
           ["6 Releases", ".exe & ESP32 .bin com SLSA/Sigstore"],
-          ["14 Sites", "Simuladores, PWAs & Ensaios Ao Vivo"]
+          ["28", "Sites Ao Vivo (Simuladores, PWAs & Ensaios)"]
         ],
         tracks: [
           ["all", "Todos"],
@@ -189,11 +189,11 @@
         searchPlaceholder: "Search project, stack, Lean 4, .exe, LoRa...",
         footer: "All eligible repositories feature continuous CI, weekly Dependabot CVE scanning, and a daily autonomous loop gated by a deterministic diff auditor.",
         kpis: [
-          ["26+", "Active Repositories (100% Eng.)"],
+          ["41", "Public GitHub Repositories"],
           ["31 / 31", "Lean 4.15 Theorems (0 sorry)"],
           ["60,850+", "Property & Foundry Invariant Cases"],
           ["6 Releases", ".exe & ESP32 .bin with SLSA/Sigstore"],
-          ["14 Live Sites", "Simulators, PWAs & Monographs"]
+          ["28", "Live Sites (Simulators, PWAs & Essays)"]
         ],
         tracks: [
           ["all", "All"],
@@ -422,6 +422,118 @@
         chips: ["GitHub Actions", "Python", "Auto-Merge", "Digest"],
         repo: "https://github.com/ScorpionCodeBr/ai-auto-improve-hub",
         release: "https://github.com/ScorpionCodeBr/ai-auto-improve-hub/releases/tag/v1.0.4"
+      },
+      {
+        name: "vigia-ai", track: "debate", badge: "Detectores + Paper", ok: true,
+        pt: "Fiscalização orçamentária contínua por IA: detectores determinísticos (teto constitucional/IDI, fracionamento de despesa, sobrepreço por Z robusto, Benford) e kit forkável Espelho de Uma Cidade. Paper e manifesto em PT/EN/ES.",
+        en: "Continuous AI-assisted public-budget auditing: deterministic detectors (constitutional ceiling/IDI, expense splitting, robust Z-score overpricing, Benford) and a forkable Mirror of One City kit. Paper and manifesto in PT/EN/ES.",
+        chips: ["Detectores Determinísticos", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/vigia-ai",
+        live: "https://scorpioncodebr.github.io/vigia-ai/"
+      },
+      {
+        name: "dores-do-brasil", track: "debate", badge: "Índice PT/EN/ES", ok: true,
+        pt: "Nove problemas documentados do Brasil — e nove projetos abertos atacando a fatia que o software pode resolver. Uma página por problema, em PT/EN/ES.",
+        en: "Nine documented problems of Brazil — and nine open software projects attacking the slice software can solve. One page per problem, in PT/EN/ES.",
+        chips: ["PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/dores-do-brasil",
+        live: "https://scorpioncodebr.github.io/dores-do-brasil/"
+      },
+      {
+        name: "confirma-e-repassa", track: "debate", badge: "Simulador SUS", ok: true,
+        pt: "Confirma & Repassa — modelo aberto + simulador para o SUS: confirmação em um passo e repasse da vaga de quem não pode vir ao próximo da fila; na simulação de referência, recupera 43,4% das vagas perdidas por falta. Dados sintéticos, sem integração com sistema real.",
+        en: "Confirma & Repassa — open model + simulator for Brazil's SUS: one-step confirmation and backfill of freed slots to the next patient in queue; in the reference simulation it recovers 43.4% of slots wasted by no-shows. Synthetic data, no real-system integration.",
+        chips: ["Python", "Simulador", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/confirma-e-repassa",
+        live: "https://scorpioncodebr.github.io/confirma-e-repassa/"
+      },
+      {
+        name: "beneficio-sem-erro", track: "debate", badge: "100% Offline", ok: true,
+        pt: "Benefício Sem Erro — ferramenta 100% offline e em linguagem simples para o INSS: confere documentos antes do pedido, decodifica indeferimentos e calcula prazos de exigência e recurso. É informação, não advocacia; não acessa o Meu INSS.",
+        en: "Benefit Without Error — 100% offline, plain-language INSS tool: pre-filing document checker, denial decoder, and deadline calculator for document requests and appeals. Information, not legal advice; it does not access Meu INSS.",
+        chips: ["Python", "Offline", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/beneficio-sem-erro",
+        live: "https://scorpioncodebr.github.io/beneficio-sem-erro/"
+      },
+      {
+        name: "pausa-antes-do-pix", track: "debate", badge: "Antigolpe + MED", ok: true,
+        pt: "Pausa Antes do Pix — treino antigolpe: simulador de histórias de golpe, verificador de mensagens 100% local (nada sai do aparelho) e cartão de ação do MED para os primeiros minutos após um Pix fraudulento.",
+        en: "Pause Before the Pix — anti-scam training: branching scam-story simulator, a 100%-local message checker (nothing leaves the device), and a MED action card for the first minutes after a fraudulent Pix.",
+        chips: ["Python", "100% Local", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/pausa-antes-do-pix",
+        live: "https://scorpioncodebr.github.io/pausa-antes-do-pix/"
+      },
+      {
+        name: "cadunico-no-prazo", track: "debate", badge: "Offline + Checklist", ok: true,
+        pt: "CadÚnico no Prazo — calculadora offline de prazos do CadÚnico (Revisão Cadastral 2026) e checklist de documentos do CRAS, em linguagem simples e só com regras verificadas do MDS, sem datas inventadas.",
+        en: "Offline CadÚnico deadline calculator (2026 Registration Review) and CRAS document checklist — plain language, verified MDS rules only, no invented dates.",
+        chips: ["Offline", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/cadunico-no-prazo",
+        live: "https://scorpioncodebr.github.io/cadunico-no-prazo/"
+      },
+      {
+        name: "alerta-claro", track: "debate", badge: "Linter + CAP XML", ok: true,
+        pt: "Alerta Claro — revisor de alertas da Defesa Civil: pontua a completude (onde, até quando, o que fazer), traz biblioteca de modelos para os principais riscos brasileiros em PT/EN/ES e exporta para CAP XML. Não envia nada nem integra sistema oficial.",
+        en: "Alerta Claro — alert linter for Civil Defence: completeness score (where, until when, what to do), template library for the main Brazilian hazards in PT/EN/ES, and CAP XML export. It sends nothing and integrates with no official system.",
+        chips: ["CAP XML", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/alerta-claro",
+        live: "https://scorpioncodebr.github.io/alerta-claro/"
+      },
+      {
+        name: "mei-em-dia", track: "debate", badge: "Offline PT/EN/ES", ok: true,
+        pt: "MEI em Dia — calendário pessoal de obrigações do MEI (DAS/DASN-SIMEI), alerta antecipado de teto de receita e simulação de treinamento da notificação de exclusão do DTE-SN. Offline, linguagem simples, PT/EN/ES.",
+        en: "MEI em Dia — personal obligations calendar (DAS/DASN-SIMEI), revenue-ceiling early warning, and a DTE-SN exclusion-notice training simulation for Brazilian MEIs. Offline, plain language, PT/EN/ES.",
+        chips: ["Offline", "PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/mei-em-dia",
+        live: "https://scorpioncodebr.github.io/mei-em-dia/"
+      },
+      {
+        name: "onibus-na-hora", track: "debate", badge: "Kit GTFS", ok: true,
+        pt: "Ônibus na Hora — kit GTFS municipal: da planilha que a prefeitura já tem ao feed que os apps de passageiro entendem, com validador em linguagem simples e app offline de horários. Sem servidor, sem hardware, sem fornecedor.",
+        en: "Ônibus na Hora — municipal GTFS kit: from the spreadsheet city hall already has to the feed passenger apps understand, with a plain-language validator and an offline timetable app. No server, no hardware, no vendor.",
+        chips: ["GTFS", "Offline", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/onibus-na-hora",
+        live: "https://scorpioncodebr.github.io/onibus-na-hora/"
+      },
+      {
+        name: "fila-da-creche", track: "debate", badge: "Lista sem Nomes", ok: true,
+        pt: "Fila da Creche — modelo aberto de fila de creche transparente: critérios escritos e publicados, consulta anônima só por número de protocolo (nenhum nome de criança exposto) e registro que explica cada mudança de posição.",
+        en: "Fila da Creche — open, transparent creche waitlist template: published written criteria, anonymous lookup by protocol number alone (no child's name ever exposed), and a movement log that explains every position change.",
+        chips: ["PT/EN/ES", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/fila-da-creche",
+        live: "https://scorpioncodebr.github.io/fila-da-creche/"
+      },
+      {
+        name: "preco-liquido-rural", track: "debate", badge: "Offline", ok: true,
+        pt: "Preço Líquido Rural — duas ferramentas offline e gratuitas para o agricultor familiar: comparador de preço líquido por canal de venda, com toda a conta mostrada passo a passo, e explicador de pendências do CAR em linguagem simples.",
+        en: "Rural Net Price — two free, offline tools for family farmers: a net-price comparator across sales channels with the whole arithmetic shown step by step, and a plain-language CAR pendency explainer.",
+        chips: ["Python", "Offline", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/preco-liquido-rural",
+        live: "https://scorpioncodebr.github.io/preco-liquido-rural/"
+      },
+      {
+        name: "comprovantes-verificaveis", track: "resiliencia", badge: "Demo WebCrypto", ok: true,
+        pt: "Comprovantes Verificáveis — padrão + demo funcional do comprovante que prova: hash SHA-256, assinatura do emissor, carimbo de tempo e QR assinado verificável offline no navegador. A chave da demo é de demonstração, não é certificado ICP-Brasil.",
+        en: "Verifiable Receipts — standard + working demo of the receipt that actually proves: SHA-256 hash, issuer signature, trusted timestamp, and a signed QR payload verifiable offline in the browser. The demo key is a demonstration key, not an ICP-Brasil certificate.",
+        chips: ["Python", "WebCrypto", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/comprovantes-verificaveis",
+        live: "https://scorpioncodebr.github.io/comprovantes-verificaveis/"
+      },
+      {
+        name: "prova-pronta", track: "resiliencia", badge: "RFC 3161 + OTS", ok: true,
+        pt: "Prova Pronta — pacotes de prova digital auto-verificáveis para não técnicos: hash local, RFC 3161, OpenTimestamps e análise DKIM de e-mail, com certificado em linguagem simples que declara também o que a prova NÃO prova.",
+        en: "Self-verifying evidence packets with a plain-language certificate: local hashing, RFC 3161, OpenTimestamps, and DKIM e-mail analysis for non-technical people.",
+        chips: ["RFC 3161", "OpenTimestamps", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/prova-pronta",
+        live: "https://scorpioncodebr.github.io/prova-pronta/"
+      },
+      {
+        name: "brl-stablecoin-scorecard", track: "financas", badge: "Somente Leitura", ok: true,
+        pt: "Lastro Aberto — placar somente-leitura de transparência de stablecoins em reais: reconciliação oferta × atestações, detector de atraso de divulgação e replay do BBRL de nov/2025. Não prova solvência.",
+        en: "Lastro Aberto — BRL stablecoin transparency scorecard: read-only supply × reserve reconciliation, disclosure-lag detector, and BBRL Nov 2025 replay. Does not prove solvency.",
+        chips: ["Somente Leitura", "Pages"],
+        repo: "https://github.com/ScorpionCodeBr/brl-stablecoin-scorecard",
+        live: "https://scorpioncodebr.github.io/brl-stablecoin-scorecard/"
       }
     ];
 
